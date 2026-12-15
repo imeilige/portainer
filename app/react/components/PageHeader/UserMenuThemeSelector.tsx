@@ -1,5 +1,6 @@
 import { Eye, Moon, RefreshCw, Sun } from 'lucide-react';
 import { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { User, ThemeColor } from '@/portainer/users/types';
 import { applyTheme } from '@/react/portainer/services/applyTheme';
@@ -26,6 +27,7 @@ const themeSegmentItems: SegmentItem[] = themeOptions.map((option) => ({
 }));
 
 export function ThemeSelector({ user }: { user: User }) {
+  const { t } = useTranslation();
   const updateMutation = useUpdateUserMutation();
   const activeTheme = user?.ThemeSettings?.color ?? 'auto';
 
@@ -37,7 +39,7 @@ export function ThemeSelector({ user }: { user: User }) {
 
   return (
     <SegmentedControl
-      label="Theme"
+      label={t('account.theme', { defaultValue: 'Theme' })}
       items={themeSegmentItems}
       activeId={activeTheme}
       onChange={handleThemeSelect}

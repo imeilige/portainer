@@ -4,6 +4,7 @@ import {
   MenuList,
   MenuLink as ReachMenuLink,
 } from '@reach/menu-button';
+import { useTranslation } from 'react-i18next';
 import { UISrefProps, useSref } from '@uirouter/react';
 import clsx from 'clsx';
 import { UserIcon, ChevronDown } from 'lucide-react';
@@ -13,9 +14,11 @@ import { AutomationTestingProps } from '@/types';
 import { useCurrentUser } from '@/react/hooks/useUser';
 
 import styles from './HeaderTitle.module.css';
+import { LanguageSelector } from './LanguageSelector';
 import { ThemeSelector } from './UserMenuThemeSelector';
 
 export function UserMenu() {
+  const { t } = useTranslation();
   const { user } = useCurrentUser();
 
   return (
@@ -26,7 +29,7 @@ export function UserMenu() {
           styles.menuButton
         )}
         data-cy="userMenu-button"
-        aria-label="User menu toggle"
+        aria-label={t('account.toggle', { defaultValue: 'User menu toggle' })}
       >
         <div
           className={clsx(
@@ -44,22 +47,26 @@ export function UserMenu() {
 
       <MenuList
         className={styles.menuList}
-        aria-label="User Menu"
+        aria-label={t('account.menu', { defaultValue: 'User Menu' })}
         data-cy="userMenu"
       >
         <MenuLink
           to="portainer.account"
-          label="My account"
+          label={t('account.myAccount', { defaultValue: 'My account' })}
           data-cy="userMenu-myAccount"
         />
 
         <MenuLink
           to="portainer.logout"
-          label="Log out"
+          label={t('account.logOut', { defaultValue: 'Log out' })}
           data-cy="userMenu-logOut"
         />
 
         <hr className="my-1 border-t border-gray-5 th-highcontrast:border-gray-7 th-dark:border-gray-7" />
+
+        <div className="px-3 py-2">
+          <LanguageSelector />
+        </div>
 
         <ThemeSelector user={user} />
       </MenuList>

@@ -43,7 +43,9 @@ describe('SettingsSidebar', () => {
     it('should render all admin sections for pure admin', () => {
       renderComponent({ isPureAdmin: true, isAdmin: true });
 
-      expect(screen.getByText('Administration')).toBeInTheDocument();
+      expect(
+        screen.getByText(/Administration|管理/)
+      ).toBeInTheDocument();
       expect(
         screen.getByTestId('portainerSidebar-userRelated')
       ).toBeInTheDocument();
@@ -112,7 +114,7 @@ describe('SettingsSidebar', () => {
     it('should render Get Help link with correct CE URL', () => {
       renderComponent({ isPureAdmin: true, isAdmin: true });
 
-      const helpLink = screen.getByRole('link', { name: /Get Help/i });
+      const helpLink = screen.getByRole('link', { name: /Get Help|获取帮助/i });
       expect(helpLink).toBeInTheDocument();
       expect(helpLink).toHaveAttribute(
         'href',

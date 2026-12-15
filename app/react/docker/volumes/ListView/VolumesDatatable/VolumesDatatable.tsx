@@ -1,4 +1,5 @@
 import { Database } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { Datatable, TableSettingsMenu } from '@@/datatables';
 import { TableSettingsMenuAutoRefresh } from '@@/datatables/TableSettingsMenuAutoRefresh';
@@ -48,13 +49,14 @@ export function VolumesDatatable({
   onRefresh(): Promise<void>;
   isBrowseVisible: boolean;
 }) {
+  const { t } = useTranslation();
   const tableState = useTableState(store, storageKey);
   useRepeater(tableState.autoRefreshRateMS, onRefresh);
   const columns = useColumns();
 
   return (
     <Datatable
-      title="Volumes"
+      title={t('common.volumes', { defaultValue: 'Volumes' })}
       titleIcon={Database}
       columns={columns}
       dataset={dataset || []}

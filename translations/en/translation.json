@@ -1,4 +1,103 @@
 {
+  "common": {
+    "language": "Language",
+    "refresh": "Refresh page",
+    "dashboard": "Dashboard",
+    "environment": "Environment",
+    "containers": "Containers",
+    "images": "Images",
+    "networks": "Networks",
+    "volumes": "Volumes",
+    "stacks": "Stacks",
+    "services": "Services",
+    "name": "Name",
+    "created": "Created",
+    "actions": "Actions",
+    "search": "Search",
+    "settings": "Settings",
+    "noData": "No items found",
+    "loading": "Loading..."
+  },
+  "account": {
+    "menu": "User menu",
+    "toggle": "User menu toggle",
+    "myAccount": "My account",
+    "logOut": "Log out",
+    "theme": "Theme"
+  },
+  "navigation": {
+    "home": "Home",
+    "environment": "Environment:",
+    "noneSelected": "None selected",
+    "templates": "Templates",
+    "application": "Application",
+    "custom": "Custom",
+    "configs": "Configs",
+    "secrets": "Secrets",
+    "events": "Events",
+    "host": "Host",
+    "swarm": "Swarm",
+    "details": "Details",
+    "setup": "Setup",
+    "administration": "Administration",
+    "userRelated": "User-related",
+    "users": "Users",
+    "teams": "Teams",
+    "roles": "Roles",
+    "environmentRelated": "Environment-related",
+    "environments": "Environments",
+    "groups": "Groups",
+    "tags": "Tags",
+    "registries": "Registries",
+    "licenses": "Licenses",
+    "logs": "Logs",
+    "authentication": "Authentication",
+    "activity": "Activity",
+    "notifications": "Notifications",
+    "general": "General",
+    "sharedCredentials": "Shared Credentials",
+    "edgeCompute": "Edge Compute",
+    "getHelp": "Get Help",
+    "appDelivery": "App Delivery",
+    "workflows": "Workflows",
+    "sources": "Sources"
+  },
+  "pages": {
+    "environments": "Environments",
+    "environmentManagement": "Environment management",
+    "containerList": "Container list",
+    "imageList": "Image list",
+    "networkList": "Network List",
+    "dashboard": "Dashboard",
+    "environmentSummary": "Environment summary"
+  },
+  "environmentList": {
+    "deleteConfirm": "This action will remove all configurations associated to your environment(s). Continue?"
+  },
+  "docker": {
+    "dashboard": {
+      "stack": "Stack",
+      "service": "Service",
+      "container": "Container",
+      "image": "Image",
+      "volume": "Volume",
+      "network": "Network",
+      "environmentInfo": "Environment info",
+      "running": "Running",
+      "stopped": "Stopped",
+      "healthy": "healthy",
+      "unhealthy": "unhealthy",
+      "totalImageSize": "Total image size"
+    },
+    "images": {
+      "pullImage": "Pull image",
+      "buildImage": "Build a new image"
+    },
+    "networks": {
+      "addNetwork": "Add network",
+      "removeSelected": "Do you want to remove the selected network(s)?"
+    }
+  },
   "reactExample": {
     "registries": {
       "link": "Registries <strong>Link</strong>",

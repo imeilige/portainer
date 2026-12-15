@@ -1,4 +1,5 @@
 import { Network } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { Authorized } from '@/react/hooks/useUser';
 import { useEnvironmentId } from '@/react/hooks/useEnvironmentId';
@@ -42,6 +43,7 @@ interface Props {
 }
 
 export function NetworksDatatable({ onRemove }: Props) {
+  const { t } = useTranslation();
   const settings = useTableState(settingsStore, storageKey);
 
   const environmentId = useEnvironmentId();
@@ -55,7 +57,7 @@ export function NetworksDatatable({ onRemove }: Props) {
   return (
     <ExpandableDatatable<DecoratedNetwork>
       settingsManager={settings}
-      title="Networks"
+      title={t('common.networks', { defaultValue: 'Networks' })}
       titleIcon={Network}
       dataset={dataset || []}
       columns={columns}
@@ -83,7 +85,9 @@ export function NetworksDatatable({ onRemove }: Props) {
             <DeleteButton
               disabled={selectedRows.length === 0}
               data-cy="network-removeNetworkButton"
-              confirmMessage="Do you want to remove the selected network(s)?"
+              confirmMessage={t('docker.networks.removeSelected', {
+                defaultValue: 'Do you want to remove the selected network(s)?',
+              })}
               onConfirmed={() =>
                 onRemove(
                   selectedRows.map((n) => ({
@@ -97,7 +101,7 @@ export function NetworksDatatable({ onRemove }: Props) {
           </Authorized>
           <Authorized authorizations="DockerNetworkCreate">
             <AddButton data-cy="network-addNetworkButton">
-              Add network
+              {t('docker.networks.addNetwork', { defaultValue: 'Add network' })}
             </AddButton>
           </Authorized>
         </div>

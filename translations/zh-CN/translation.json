@@ -1,0 +1,129 @@
+{
+  "common": {
+    "language": "界面语言",
+    "refresh": "刷新页面",
+    "dashboard": "仪表盘",
+    "environment": "环境",
+    "containers": "容器",
+    "images": "镜像",
+    "networks": "网络",
+    "volumes": "卷",
+    "stacks": "堆栈",
+    "services": "服务",
+    "name": "名称",
+    "created": "创建时间",
+    "actions": "操作",
+    "search": "搜索",
+    "settings": "设置",
+    "noData": "没有找到项目",
+    "loading": "加载中..."
+  },
+  "account": {
+    "menu": "用户菜单",
+    "toggle": "切换用户菜单",
+    "myAccount": "我的账户",
+    "logOut": "退出登录",
+    "theme": "主题"
+  },
+  "navigation": {
+    "home": "首页",
+    "environment": "环境：",
+    "noneSelected": "未选择",
+    "templates": "模板",
+    "application": "应用模板",
+    "custom": "自定义",
+    "configs": "配置",
+    "secrets": "密钥",
+    "events": "事件",
+    "host": "主机",
+    "swarm": "Swarm 集群",
+    "details": "详情",
+    "setup": "设置",
+    "administration": "管理",
+    "userRelated": "用户管理",
+    "users": "用户",
+    "teams": "团队",
+    "roles": "角色",
+    "environmentRelated": "环境管理",
+    "environments": "环境",
+    "groups": "分组",
+    "tags": "标签",
+    "registries": "镜像仓库",
+    "licenses": "许可证",
+    "logs": "日志",
+    "authentication": "身份验证",
+    "activity": "活动记录",
+    "notifications": "通知",
+    "general": "常规",
+    "sharedCredentials": "共享凭据",
+    "edgeCompute": "边缘计算",
+    "getHelp": "获取帮助",
+    "appDelivery": "应用交付",
+    "workflows": "工作流",
+    "sources": "代码源"
+  },
+  "pages": {
+    "environments": "环境",
+    "environmentManagement": "环境管理",
+    "containerList": "容器列表",
+    "imageList": "镜像列表",
+    "networkList": "网络列表",
+    "dashboard": "仪表盘",
+    "environmentSummary": "环境概览"
+  },
+  "environmentList": {
+    "deleteConfirm": "此操作将删除与环境相关的所有配置。是否继续？"
+  },
+  "docker": {
+    "dashboard": {
+      "stack": "堆栈",
+      "service": "服务",
+      "container": "容器",
+      "image": "镜像",
+      "volume": "卷",
+      "network": "网络",
+      "environmentInfo": "环境信息",
+      "running": "运行中",
+      "stopped": "已停止",
+      "healthy": "健康",
+      "unhealthy": "不健康",
+      "totalImageSize": "镜像总大小"
+    },
+    "images": {
+      "pullImage": "拉取镜像",
+      "buildImage": "构建新镜像"
+    },
+    "networks": {
+      "addNetwork": "添加网络",
+      "removeSelected": "确定要删除所选网络吗？"
+    }
+  },
+  "reactExample": {
+    "registries": {
+      "link": "镜像仓库 <strong>链接</strong>",
+      "useSref": "镜像仓库链接"
+    }
+  },
+  "users": {
+    "access-tokens": {
+      "create": {
+        "add-button": "添加访问令牌",
+        "description-field-label": "描述",
+        "done-button": "完成",
+        "form": {
+          "description-field": {
+            "error": {
+              "required": "此字段为必填项"
+            },
+            "label": "描述"
+          }
+        },
+        "new-access-token": {
+          "copy-button": "复制访问令牌",
+          "explanation": "请复制新的访问令牌。之后将无法再次查看。",
+          "title": "新的访问令牌"
+        }
+      }
+    }
+  }
+}

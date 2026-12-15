@@ -1,6 +1,7 @@
 import { useRouter } from '@uirouter/react';
 import { PropsWithChildren } from 'react';
 import { RefreshCw } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { dispatchCacheRefreshEvent } from '@/portainer/services/http-request.helper';
 
@@ -37,6 +38,7 @@ export function PageHeader({
   showTitle = !!title,
   children,
 }: PropsWithChildren<Props>) {
+  const { t } = useTranslation();
   const router = useRouter();
 
   return (
@@ -51,7 +53,7 @@ export function PageHeader({
       </HeaderContainer>
 
       {showTitle && title && (
-        <PageTitle title={title}>
+        <PageTitle title={toTitle(t, title)}>
           {(reload || children) && (
             <div className="ml-auto flex items-center gap-2">
               {reload && (
@@ -61,7 +63,7 @@ export function PageHeader({
                   onClick={onClickedRefresh}
                   className="m-0 p-0 focus:text-inherit"
                   disabled={loading}
-                  title="Refresh page"
+                  title={t('common.refresh', { defaultValue: 'Refresh page' })}
                   data-cy="refresh-page-button"
                 >
                   <RefreshCw className="icon" />
@@ -79,4 +81,19 @@ export function PageHeader({
     dispatchCacheRefreshEvent();
     return onReload ? onReload() : router.stateService.reload();
   }
+}
+
+function toTitle(t: (key: string, options?: object) => string, value: string) {
+  const key =
+    {
+      Environments: 'pages.environments',
+      'Environment management': 'pages.environmentManagement',
+      'Container list': 'pages.containerList',
+      'Image list': 'pages.imageList',
+      'Network List': 'pages.networkList',
+      Dashboard: 'pages.dashboard',
+      'Environment summary': 'pages.environmentSummary',
+    }[value] ?? undefined;
+
+  return key ? t(key, { defaultValue: value }) : value;
 }

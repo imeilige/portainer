@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { Home, ChevronRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { Link } from '@@/Link';
 
@@ -13,6 +14,7 @@ interface Props {
 }
 
 export function Breadcrumbs({ breadcrumbs }: Props) {
+  const { t } = useTranslation();
   const breadcrumbsArray = Array.isArray(breadcrumbs)
     ? breadcrumbs
     : [breadcrumbs];
@@ -29,7 +31,7 @@ export function Breadcrumbs({ breadcrumbs }: Props) {
       <ChevronRight className="h-3 w-3" aria-hidden="true" />
       {breadcrumbsArray.map((crumb, index) => (
         <Fragment key={index}>
-          <span>{renderCrumb(crumb)}</span>
+          <span>{renderCrumb(crumb, t)}</span>
           {index !== breadcrumbsArray.length - 1 && (
             <ChevronRight className="h-3 w-3" aria-hidden="true" />
           )}
@@ -39,13 +41,16 @@ export function Breadcrumbs({ breadcrumbs }: Props) {
   );
 }
 
-function renderCrumb(crumb: Crumb | string) {
+function renderCrumb(
+  crumb: Crumb | string,
+  t: (key: string, options?: object) => string
+) {
   if (!crumb) {
     return '';
   }
 
   if (typeof crumb === 'string') {
-    return crumb;
+    return t(crumbKey(crumb), { defaultValue: crumb });
   }
 
   if (crumb.link) {
@@ -56,10 +61,25 @@ function renderCrumb(crumb: Crumb | string) {
         className="text-blue-9 hover:text-blue-11 hover:underline th-highcontrast:text-blue-5 th-dark:text-blue-7 th-dark:hover:text-blue-9"
         data-cy={`breadcrumb-${crumb.label}`}
       >
-        {crumb.label}
+        {t(crumbKey(crumb.label), { defaultValue: crumb.label })}
       </Link>
     );
   }
 
-  return crumb.label;
+  return t(crumbKey(crumb.label), { defaultValue: crumb.label });
+}
+
+function crumbKey(value: string) {
+  return (
+    {
+      Environments: 'navigation.environments',
+      'Environment management': 'pages.environmentManagement',
+      Containers: 'common.containers',
+      Images: 'common.images',
+      Networks: 'common.networks',
+      Volumes: 'common.volumes',
+      Stacks: 'common.stacks',
+      'Environment summary': 'pages.environmentSummary',
+    }[value] ?? value
+  );
 }

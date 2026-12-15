@@ -1,4 +1,5 @@
 import { GaugeIcon } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { useCurrentEnvironment } from '@/react/hooks/useCurrentEnvironment';
 import { stripProtocol } from '@/react/common/string-utils';
@@ -20,6 +21,7 @@ import { TagsInfo } from './EnvironmentInfo.TagsInfo';
 import { ClusterVisualizerLink } from './ClusterVisualizerLink';
 
 export function EnvironmentInfo() {
+  const { t } = useTranslation();
   const environmentId = useEnvironmentId();
   const envQuery = useCurrentEnvironment();
 
@@ -38,10 +40,17 @@ export function EnvironmentInfo() {
 
   return (
     <Widget>
-      <Widget.Title icon={GaugeIcon} title="Environment info" />
+      <Widget.Title
+        icon={GaugeIcon}
+        title={t('docker.dashboard.environmentInfo', {
+          defaultValue: 'Environment info',
+        })}
+      />
       <Widget.Body className="!px-5 !py-0">
         <DetailsTable dataCy="environment-info">
-          <DetailsTable.Row label="Environment">
+          <DetailsTable.Row
+            label={t('common.environment', { defaultValue: 'Environment' })}
+          >
             <div className="flex items-center gap-2">
               {environment.Name}
               <SnapshotStats snapshot={environment.Snapshots[0]} />
