@@ -101,6 +101,47 @@ For additional make commands, run `make help`.
 
 Find more detailed steps at <https://docs.portainer.io/contribute/build>.
 
+### Build a local dual-architecture Docker image
+
+The `make build-image` target builds a single local image. To produce local ARM64 and AMD64 images (for example, an x86-64 image you can import on another host), build each platform explicitly.
+
+Build the production frontend once:
+
+```sh
+NODE_OPTIONS=--max-old-space-size=8192 make build-client ENV=production
+```
+
+Then build the server binary for a target platform and assemble the image. `build/linux/Dockerfile` copies `dist/portainer`, `dist/public`, and `dist/mustache-templates`, so run the matching server build immediately before each image build:
+
+```sh
+# Linux x86-64 / AMD64
+SKIP_GO_GET=true GOFLAGS='-mod=readonly -p=6' \
+  CONTAINER_IMAGE_TAG=2.45.4-local-amd64 BUILDNUMBER=local \
+  ./build/build_binary.sh linux amd64
+
+docker buildx build --load --platform linux/amd64 \
+  -t portainer/portainer-ce:2.45.4-local-amd64 \
+  -f build/linux/Dockerfile .
+
+# Linux ARM64 / Apple Silicon
+SKIP_GO_GET=true GOFLAGS='-mod=readonly -p=6' \
+  CONTAINER_IMAGE_TAG=2.45.4-local-arm64 BUILDNUMBER=local \
+  ./build/build_binary.sh linux arm64
+
+docker buildx build --load --platform linux/arm64 \
+  -t portainer/portainer-ce:2.45.4-local-arm64 \
+  -f build/linux/Dockerfile .
+```
+
+Export and import tarballs when moving the image to another host:
+
+```sh
+docker save portainer/portainer-ce:2.45.4-local-amd64 | gzip > portainer-ce-2.45.4-local-linux-amd64.tar.gz
+docker load -i portainer-ce-2.45.4-local-linux-amd64.tar.gz
+```
+
+> **Note:** if `pnpm install --frozen-lockfile` fails on a missing `pnpmfileChecksum`, install with `pnpm install --frozen-lockfile --ignore-pnpmfile --reporter=append-only` to keep the existing lockfile and dependency versions.
+
 ### Build customization
 
 You can customize the following settings:
